@@ -47,3 +47,23 @@ This journal serves as the shared communication bridge between the user, Gemini 
 - **Iluminación Canónica:** Acentos bioluminiscentes cian y dorados sobre fondo de bosque nocturno.
 - **Uso Técnico:** Servirán de ancla de referencia para todos los futuros prompts y planos *image-to-video* / *first-frame* para evitar deriva morfológica en las siguientes escenas.
 - **Siguiente Paso:** Recibir especificaciones de la Escena 2 desde `prompt.md`.
+
+---
+
+## Session 2026-11-28 — Escena 2: Ingesta, Normalización y Roughcut (`video_2.mp4`)
+
+- **Date:** 2026-11-28
+- **Participants:** Director Creativo (Gemini Notebook), Agente Local (Gemini CLI / Antigravity)
+- **Status:** COMPLETADA / INTEGRADA
+
+### Metadatos Originales (`ffprobe` sobre `assets/raw/video_2.mp4`)
+- **Video:** `h264`, `1280x720`, `24 fps`
+- **Audio:** `aac`, `48000 Hz`, `2 canales` (estéreo)
+- **Duración:** `10.03 s` (`10.026667 s`) | **Tamaño:** `4.99 MB` (`4987418` bytes) | **Bitrate:** `3979 kbps`
+
+### Pipeline Ejecutado
+- **Normalización:** `assets/normalized/video_2_norm.mp4` (`1280x720`, `24 fps`, `H.264`, `yuv420p`, `aac` `48 kHz` estéreo `192 kbps`).
+- **Keyframes Extraídos:**
+  - `assets/keyframes/video_2_norm_first.png`
+  - `assets/keyframes/video_2_norm_last.png`
+- **Borrador Concatenado (`video_1` + `video_2`):** `renders/preview_roughcut.mp4` (`20.07 s`, `480` frames).

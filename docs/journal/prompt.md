@@ -1,15 +1,20 @@
 ## Escena / Bloque
-Bloque 0 — Consolidación de Identidad de Personaje (Character Sheet del Protagonista).
-Objetivo: Fijar referencias faciales estáticas (frontal, 3/4 y perfil) antes de generar la Escena 2 para garantizar consistencia en futuros planos image-to-video.
+Escena 2 — Acercamiento extremo a rostro y reflejo del ordenador de cristal (`video_2.mp4`).
+Objetivo: Consolidar la identidad facial del protagonista en movimiento mediante un dolly-in progresivo sobre el bosque nocturno estable hasta mostrar el reflejo de la interfaz cristalina en sus pupilas.
 
 ## Prompts de Generación
-- Assets generados por Director Creativo (Gemini Notebook) a partir del canon de `canon/bible.md` (`video_1.mp4`):
-  - `assets/keyframes/char_protagonista_front.png` (ancla frontal neutra)
-  - `assets/keyframes/char_protagonista_3quarter.png` (ángulo 3/4 contemplativo)
-  - `assets/keyframes/char_protagonista_profile.png` (perfil derecho con luz de recorte cian/dorada)
-- Estilo fijado: Ilustración digital pictórica de alta fantasía, piel curtida, cabello castaño ondulado hasta los hombros, barba completa, iluminación bioluminiscente cian y dorada sobre bosque nocturno.
+- **Referencias utilizadas:** Retratos canónicos del protagonista (`char_protagonista_front.png`, `char_protagonista_3quarter.png`, `char_protagonista_profile.png`).
+- **Prompt ejecutado:** "A shot where the camera slowly moves closer to the man's face, with the stable forest background, until the camera is so close that the reflection of the crystal computer is visible in his pupils, video language Spanish"
+- **Archivo crudo depositado:** `assets/raw/video_2.mp4`
 
 ## Parámetros Técnicos
-- Registrar los 3 archivos de referencia en `assets/keyframes/` (rastreados vía Git LFS).
-- Actualizar `docs/journal/INTER_AGENT_COMMS.md` marcando la identidad facial del protagonista como "BLOQUEADA / CANÓNICA".
-- Confirmar commit y estado limpio para pasar al diseño de la Escena 2.
+1. Verificar presencia de `assets/raw/video_2.mp4` (y los 3 retratos de identidad en `assets/keyframes/` si están pendientes de registro).
+2. Ejecutar `ffprobe` sobre `assets/raw/video_2.mp4` para registrar resolución, FPS y duración originales en la bitácora.
+3. Normalizar al estándar oficial (`1280x720`, `24 fps`, `H.264`, audio `48 kHz`):
+   `.\scripts\normalize_clip.ps1 -VideoPath "assets\raw\video_2.mp4"`
+4. Extraer primer y último fotograma para futuras transiciones:
+   `.\scripts\extract_frames.ps1 -VideoPath "assets\normalized\video_2_norm.mp4"`
+5. Generar borrador concatenado (`video_1` + `video_2`) en `renders\preview_roughcut.mp4`:
+   `.\scripts\concat_preview.ps1`
+6. Actualizar `docs/journal/INTER_AGENT_COMMS.md` con los resultados de ingesta, hacer commit y `git push origin master`.
+7. Devolver reporte estructurado (`[ESTADO]`, `[ASSETS]`, `[SIGUIENTE PASO]`) para el Director Creativo.
