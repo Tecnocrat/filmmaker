@@ -1,0 +1,9 @@
+# Archivos de sistema Windows
+Thumbs.db
+desktop.ini
+
+# Archivos temporales y caché de edición
+*.tmp
+*.bak
+*~
+renders/preview_*
